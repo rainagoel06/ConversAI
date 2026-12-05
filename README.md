@@ -1,8 +1,6 @@
 # ConversAI
 
-A polished AI chatbot portfolio product — landing page, mock authentication,
-dashboard, and a fully interactive dummy chat experience — built with
-Next.js (App Router), TypeScript, and Tailwind CSS.
+ConversAI – An AI-powered chatbot web application built with Next.js, TypeScript, and Tailwind CSS. Features an interactive chat interface, conversation history, and a modern user experience.
 
 ## Getting started
 
