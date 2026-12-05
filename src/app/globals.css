@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+:root {
+  --color-dark-plum: #3B2232;
+  --color-plum-highlight: #5A374C;
+  --color-dusty-rose: #85445E;
+  --color-rose-tint: #F0D7DC;
+  --color-cream: #FAF2F2;
+  --color-off-white: #F4ECEB;
+  --color-charcoal: #33202C;
+  --color-slate: #887581;
+  --color-border-rose: #E8D8DB;
+
+  --background: var(--color-off-white);
+  --foreground: var(--color-charcoal);
+}
+
+@theme inline {
+  --color-dark-plum: var(--color-dark-plum);
+  --color-plum-highlight: var(--color-plum-highlight);
+  --color-dusty-rose: var(--color-dusty-rose);
+  --color-rose-tint: var(--color-rose-tint);
+  --color-cream: var(--color-cream);
+  --color-off-white: var(--color-off-white);
+  --color-charcoal: var(--color-charcoal);
+  --color-slate: var(--color-slate);
+  --color-border-rose: var(--color-border-rose);
+
+  --font-display: "Segoe UI Variable Display", "Avenir Next", "Helvetica Neue",
+    Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-sans: Inter, "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+}
+
+* {
+  border-color: var(--color-border-rose);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-dusty-rose);
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(133, 68, 94, 0.2);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(133, 68, 94, 0.4);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.35s ease-out both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes typing-bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.typing-dot {
+  animation: typing-bounce 1.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-rise,
+  .typing-dot {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-dusty-rose);
+  outline-offset: 2px;
+}
+
