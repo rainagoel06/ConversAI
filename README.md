@@ -2,58 +2,106 @@
 
 ConversAI – An AI-powered chatbot web application built with Next.js, TypeScript, and Tailwind CSS. Features an interactive chat interface, conversation history, and a modern user experience.
 
-## Getting started
+---
+
+## Features
+
+- **Real-Time Streaming AI Chat:** Streams responses over Server-Sent Events (SSE) via the Groq Chat Completions API (`POST /api/chat`), with automatic model fallback and a local fallback response engine (`generateDummyResponse`) if no API key is configured or the request fails.
+- **Grade 9 CBSE Study Companion ("Ask Solvea"):** Subject presets and chapter prompts for Mathematics, Physics, Chemistry, Biology, English, and Computer Science, with Markdown and GFM rendering.
+- **Multimodal & Voice Input:** Upload images (automatically downsampled client-side), capture photos with the built-in camera modal, attach text documents, or dictate messages using browser speech recognition.
+- **Model & API Key Settings:** Switch between `qwen/qwen3.8-27b`, `openai/gpt-oss-120b`, `openai/gpt-oss-20b`, and `groq/compound`, or enter a custom Groq API key directly in the Settings panel.
+- **Conversation Management:** Searchable conversation history (`/history`), pinned favorites (`/favorites`), conversation renaming, message regeneration, and a usage dashboard (`/dashboard`).
+- **Demo & Local Authentication:** Signup, login, and one-click demo login backed by browser `localStorage`.
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router) & React 19
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS v4 & `lucide-react`
+- **Markdown:** `react-markdown` & `remark-gfm`
+- **AI Backend:** Groq API (`/api/chat` Node.js route handler)
+
+---
+
+## Getting Started
+
+### 1. Clone and install dependencies
 
 ```bash
+git clone https://github.com/rainagoel06/ConversAI.git
+cd ConversAI
 npm install
+```
+
+### 2. Set up environment variables
+
+Copy `.env.example` to `.env.local` and add your Groq API key:
+
+```bash
+cp .env.example .env.local
+```
+
+```env
+GROQ_API_KEY=your_groq_api_key_here
+GROQ_MODEL=qwen/qwen3.8-27b
+```
+
+*(You can also leave `.env.local` without a key and enter a custom Groq API key inside the in-app **Settings** panel.)*
+
+### 3. Run the development server
+
+```bash
 npm run dev
 ```
 
-Then open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-To try the app without creating an account, use the demo credentials on the
-login page ("Use demo credentials"):
+### Demo Credentials
 
-- Email: `demo@conversai.app`
-- Password: `demo1234`
+You can sign up with a new account or click **"Use demo credentials"** on `/login`:
 
-## What's included
+- **Email:** `demo@conversai.app`
+- **Password:** `demo1234`
 
-**Public pages**
-- `/` — Landing page (hero, features, how it works, CTA)
-- `/about` — About the project
-- `/login`, `/signup` — Mock authentication (localStorage-backed)
+---
 
-**App (protected — redirects to `/login` if not signed in)**
-- `/dashboard` — Overview, 4 stat boxes, recent conversations, quick prompts
-- `/chat` — Fully interactive dummy chatbot: multi-turn conversation, typing
-  indicator, Enter-to-send, suggested prompts, context indicator, clear/new
-  chat
-- `/history` — Searchable list of every past conversation
-- `/favorites` — Pinned conversations
-- `/settings` — Profile, preferences, and a "clear all data" danger zone
+## Routes & Project Structure
 
-## Architecture notes
+### Pages
+- **Public:** `/` (Landing), `/about`, `/login`, `/signup`
+- **App (protected by `AppShell`):** `/dashboard`, `/chat`, `/history`, `/favorites`, `/settings`
+- **API:** `POST /api/chat`
 
-- `src/lib/auth.ts` — mock authentication (signup/login/session) via
-  `localStorage`. No backend required.
-- `src/lib/chat.ts` — conversation storage plus the dummy AI response engine
-  (`generateDummyResponse`). This is the single place to swap in a real model
-  API later — the chat UI itself doesn't need to change.
-- `src/components/ui` — shared primitives (Button, TextField, Logo).
-- `src/components/app` — dashboard/chat/sidebar building blocks.
-- `src/components/landing` — marketing page sections.
-- Route groups: `src/app/(app)` holds every authenticated page behind a
-  single `AppShell` auth guard.
+### Source Layout
+```text
+src/
+├── app/
+│   ├── (app)/              # Authenticated routes (dashboard, chat, history, favorites, settings)
+│   ├── api/chat/route.ts   # Groq streaming & fallback API handler
+│   ├── about/              # About page
+│   ├── login/ & signup/    # Authentication pages
+│   └── page.tsx            # Public landing page
+├── components/
+│   ├── app/                # AppShell, Sidebar, ChatBubble, CameraModal, InfoSettingsPanel, etc.
+│   ├── auth/               # AuthLayout
+│   ├── landing/            # Hero, Features, HowItWorks, About, CtaBand, Footer, PublicNav
+│   └── ui/                 # Shared UI primitives (Button, TextField, Logo, etc.)
+└── lib/
+    ├── auth.ts             # localStorage-backed auth & session helpers
+    ├── chat.ts             # Conversation storage, image compression, Groq stream & fallback engine
+    └── types.ts            # Shared TypeScript interfaces
+```
 
-## Offline & Local AI (No API Required)
+---
 
-ConversAI is configured to run completely offline without any external API calls or API keys required. Responses, attachments analysis, multi-turn conversations, and speech-to-text processing execute locally on the client using the built-in knowledge engine in `src/lib/chat.ts`.
+## Deploying to Vercel
 
+1. Import the repository on [Vercel](https://vercel.com).
+2. Under **Project Settings → Environment Variables**, add:
+   - `GROQ_API_KEY`
+   - `GROQ_MODEL` (`qwen/qwen3.8-27b`)
+3. Deploy — the app will work across all devices without requiring users to configure local keys.
 
-## Design
-
-Colors: Slate `#41454A`, Dusty Rose `#B98F91`, Cream `#F4F0E9`, White
-`#FAF9F6`, Charcoal `#242629`. No illustrations, stock photography, or
-decorative gradients — the interface relies on typography, spacing, and the
-palette above.
+> **Note:** Accounts and chat history are currently stored in each browser's `localStorage`, so data stays local to each device/browser.
